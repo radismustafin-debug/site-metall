@@ -1,75 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
     margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
+    font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+}
+
+.font-accent {
+    font-family: 'Caveat', cursive;
 }
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        --background: 60 30% 98%;
+        --foreground: 140 60% 10%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
+        --card-foreground: 140 60% 10%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
+        --popover-foreground: 140 60% 10%;
+        --primary: 142 72% 29%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 38 92% 50%;
+        --secondary-foreground: 0 0% 10%;
+        --muted: 140 20% 96%;
+        --muted-foreground: 140 10% 40%;
+        --accent: 12 76% 61%;
+        --accent-foreground: 0 0% 100%;
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --border: 140 20% 90%;
+        --input: 140 20% 90%;
+        --ring: 142 72% 29%;
+        --chart-1: 142 72% 29%;
+        --chart-2: 38 92% 50%;
+        --chart-3: 12 76% 61%;
+        --chart-4: 140 60% 40%;
+        --chart-5: 60 30% 70%;
+        --radius: 0.75rem;
     }
 }
 
@@ -86,30 +62,136 @@ code {
     [data-debug-wrapper="true"] {
         display: contents !important;
     }
+}
 
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
+/* Custom animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+}
+
+/* Staggered animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Quiz option card styles */
+.quiz-option {
+    @apply relative bg-white p-6 rounded-xl border-2 border-transparent cursor-pointer transition-all duration-300;
+}
+
+.quiz-option:hover {
+    @apply border-primary/30 shadow-lg;
+    transform: translateY(-2px);
+}
+
+.quiz-option.selected {
+    @apply border-primary bg-primary/5;
+}
+
+.quiz-option.selected::after {
+    content: '✓';
+    @apply absolute top-3 right-3 w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold;
+}
+
+/* Progress bar custom styles */
+.progress-bar {
+    @apply h-2 bg-muted rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+    @apply h-full bg-primary transition-all duration-500 ease-out rounded-full;
+}
+
+/* Hero section gradient overlay */
+.hero-overlay {
+    background: linear-gradient(135deg, rgba(26, 127, 55, 0.9) 0%, rgba(20, 83, 45, 0.95) 100%);
+}
+
+/* Card hover effects */
+.feature-card {
+    @apply bg-white p-8 rounded-2xl border border-border/50 transition-all duration-300;
+}
+
+.feature-card:hover {
+    @apply border-primary/20 shadow-xl;
+    transform: translateY(-4px);
+}
+
+/* Button pulse animation */
+.btn-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(26, 127, 55, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(26, 127, 55, 0);
+    }
+}
+
+/* Phone input styling */
+input[type="tel"] {
+    letter-spacing: 0.05em;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Image container with overlay */
+.image-overlay {
+    @apply relative overflow-hidden rounded-2xl;
+}
+
+.image-overlay::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-300;
+}
+
+.image-overlay:hover::after {
+    @apply opacity-100;
 }
