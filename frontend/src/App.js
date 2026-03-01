@@ -169,17 +169,14 @@ const ContactForm = ({ formData, setFormData, onSubmit, isLoading }) => {
         
         <div className="relative">
           <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-          <select
+          <Input
             data-testid="contact-city"
+            type="text"
+            placeholder="Укажите ваш населённый пункт"
             value={formData.city}
             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-            className="w-full pl-12 h-14 text-lg rounded-xl border border-input bg-background focus:ring-2 focus:ring-primary focus:border-primary outline-none"
-          >
-            <option value="">Выберите город</option>
-            {CITIES.map(city => (
-              <option key={city} value={city}>{city}</option>
-            ))}
-          </select>
+            className="pl-12 h-14 text-lg rounded-xl"
+          />
         </div>
       </div>
       
