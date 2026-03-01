@@ -1,0 +1,168 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "accent": "Caveat, cursive"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap"
+      ],
+      "scale": {
+        "h1": "text-4xl md:text-6xl font-extrabold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body": "text-base md:text-lg leading-relaxed",
+        "caption": "text-sm text-muted-foreground"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "hsl(142, 72%, 29%)",
+          "foreground": "hsl(0, 0%, 100%)",
+          "description": "Deep Forest Green - Trust, Nature, Durability"
+        },
+        "secondary": {
+          "DEFAULT": "hsl(38, 92%, 50%)",
+          "foreground": "hsl(0, 0%, 10%)",
+          "description": "Sunlight Yellow/Orange - Warmth, Growth, Optimism"
+        },
+        "accent": {
+          "DEFAULT": "hsl(12, 76%, 61%)",
+          "foreground": "hsl(0, 0%, 100%)",
+          "description": "Terracotta - Earthy, Attention, Sale"
+        },
+        "background": {
+          "DEFAULT": "hsl(60, 30%, 98%)",
+          "description": "Warm Off-White/Beige - Organic paper feel"
+        },
+        "card": {
+          "DEFAULT": "hsl(0, 0%, 100%)",
+          "foreground": "hsl(140, 60%, 10%)"
+        },
+        "muted": {
+          "DEFAULT": "hsl(140, 20%, 96%)",
+          "foreground": "hsl(140, 10%, 40%)"
+        }
+      },
+      "gradients": {
+        "hero": "linear-gradient(135deg, hsl(142, 72%, 29%) 0%, hsl(142, 60%, 20%) 100%)",
+        "subtle": "linear-gradient(to bottom, hsl(60, 30%, 98%), hsl(140, 20%, 96%))"
+      }
+    },
+    "layout": {
+      "spacing": {
+        "container_padding": "p-6 md:p-12 lg:p-24",
+        "section_gap": "gap-16 md:gap-24",
+        "element_gap": "gap-4 md:gap-8"
+      },
+      "border_radius": {
+        "card": "rounded-2xl",
+        "button": "rounded-full",
+        "input": "rounded-xl"
+      },
+      "shadows": {
+        "card": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+        "floating": "shadow-[0_20px_50px_rgb(0,0,0,0.1)]",
+        "button": "shadow-lg hover:shadow-xl transition-shadow"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 rounded-full font-semibold shadow-lg transition-all hover:scale-105 active:scale-95",
+        "secondary": "bg-white text-primary border-2 border-primary/20 hover:border-primary hover:bg-primary/5 h-12 px-8 rounded-full font-semibold transition-all",
+        "ghost": "hover:bg-primary/10 text-primary hover:text-primary-dark"
+      },
+      "cards": {
+        "feature": "bg-white p-8 rounded-2xl border border-border/50 hover:border-primary/20 transition-all hover:shadow-lg group",
+        "quiz_option": "bg-white p-6 rounded-xl border-2 border-transparent hover:border-primary/50 cursor-pointer transition-all hover:shadow-md active:scale-[0.98] data-[state=checked]:border-primary data-[state=checked]:bg-primary/5"
+      },
+      "inputs": {
+        "default": "h-12 rounded-xl border-input bg-background px-4 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      }
+    },
+    "motion": {
+      "transitions": {
+        "default": "transition-all duration-300 ease-out",
+        "slow": "transition-all duration-700 ease-in-out"
+      },
+      "animations": {
+        "fade_in": "animate-in fade-in duration-500",
+        "slide_up": "animate-in slide-in-from-bottom-4 duration-500",
+        "quiz_slide": "transition-transform duration-500 ease-in-out"
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": {
+        "url": "https://images.unsplash.com/photo-1760277110716-ce2b0b7ae379?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Greenhouse in nature landscape",
+        "category": "hero"
+      },
+      "vegetables": {
+        "url": "https://images.unsplash.com/photo-1767112535647-6a3a1dd9774e?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Fresh harvest vegetables",
+        "category": "content"
+      },
+      "durability": {
+        "url": "https://images.unsplash.com/photo-1767021610743-b670bd113b06?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Greenhouse in winter snow",
+        "category": "feature"
+      },
+      "happy_gardener": {
+        "url": "https://images.unsplash.com/photo-1641893720944-15c83082f2f5?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Happy gardener with produce",
+        "category": "testimonial"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred_icons": ["Leaf", "Sun", "ShieldCheck", "Sprout", "Droplets", "Thermometer", "Wind"]
+    }
+  },
+  "page_structure": {
+    "landing": {
+      "sections": [
+        "Hero (Value Prop + CTA)",
+        "Features (Durability, Harvest, Warranty)",
+        "Quiz Teaser (Why take the quiz?)",
+        "Testimonials (Social Proof)",
+        "Footer (Contacts)"
+      ]
+    },
+    "quiz": {
+      "layout": "Centered Card with Progress Bar",
+      "steps": [
+        "Purpose (Vegetables/Flowers)",
+        "Size (3x4 to 3x10)",
+        "Durability (Snow load)",
+        "Budget",
+        "Options (Auto-watering, etc.)",
+        "Lead Form"
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use the 'Manrope' font for all headings to give a modern yet organic feel.",
+    "Implement the color palette strictly. Do not use default Tailwind colors. Use the HSL values provided.",
+    "For the Quiz interface, ensure the progress bar is visible and uses the Primary Green color.",
+    "Use 'lucide-react' icons for all UI elements.",
+    "Ensure the 'Lead Form' step validates phone numbers for Russian format (+7...).",
+    "The 'Result Page' should display a recommended model based on the quiz inputs (mock logic is fine).",
+    "Use the provided Unsplash image URLs for the respective sections.",
+    "Add 'data-testid' to all interactive elements (buttons, inputs, options).",
+    "Make sure the design is fully responsive (Mobile First approach).",
+    "Use 'sonner' for toast notifications (e.g., 'Application sent successfully!')."
+  ],
+  "universal_guidelines": [
+    "Avoid generic centered layouts. Use asymmetry where possible in the landing page.",
+    "Use 2-3x more spacing than typical designs.",
+    "Every interaction needs micro-animations.",
+    "Do not use 'transition: all'. Specify properties.",
+    "Dark colors look good when used independently without gradients.",
+    "Create depth through layered design elements with z-index hierarchy."
+  ]
+}
