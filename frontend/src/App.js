@@ -474,9 +474,8 @@ const QuizPage = () => {
           
           <div className="relative z-10 w-full px-6 md:px-12 lg:px-24 py-12">
             <div className="max-w-3xl">
-              <span className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm text-white rounded-full text-sm font-medium mb-6 animate-fade-in">
-                🎁 Форточка и крепёж в подарок
-              </span>
+              {/* Countdown Timer */}
+              <CountdownTimer />
               
               <h1 className="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6 animate-slide-up">
                 Подберите идеальную теплицу
