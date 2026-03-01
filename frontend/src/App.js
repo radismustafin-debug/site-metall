@@ -634,7 +634,7 @@ const QuizPage = () => {
             </div>
             
             <div className="mt-8 pt-8 border-t border-background/20 text-center text-sm text-background/60">
-              <p>Доставка: Туймазы • Октябрьский • Белебей • Бавлы • Азнакаево • Бакалы • Шаран • Буздяк • Бугульма</p>
+              <p>© Теплицы на дом. Все права защищены.</p>
             </div>
           </div>
         </footer>
