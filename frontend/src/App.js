@@ -548,9 +548,9 @@ const QuizPage = () => {
                 <div className="w-14 h-14 bg-secondary/20 rounded-xl flex items-center justify-center mb-6">
                   <Sun className="w-7 h-7 text-secondary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Бесплатная доставка</h3>
+                <h3 className="text-xl font-semibold mb-3">Доставка</h3>
                 <p className="text-muted-foreground">
-                  Доставим и установим теплицу бесплатно по всему Башкортостану и Татарстану
+                  Доставим и установим теплицу по всему Башкортостану и Татарстану
                 </p>
               </div>
               
