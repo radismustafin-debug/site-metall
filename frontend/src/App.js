@@ -95,6 +95,82 @@ const CITIES = [
   "Бакалы", "Шаран", "Буздяк", "Бугульма", "Лениногорск"
 ];
 
+// Countdown Timer Component
+const CountdownTimer = () => {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  
+  useEffect(() => {
+    const calculateTimeLeft = () => {
+      const now = new Date();
+      const dayOfWeek = now.getDay();
+      const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
+      
+      const endOfWeek = new Date(now);
+      endOfWeek.setDate(now.getDate() + daysUntilSunday);
+      endOfWeek.setHours(23, 59, 59, 999);
+      
+      const difference = endOfWeek - now;
+      
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+          minutes: Math.floor((difference / 1000 / 60) % 60),
+          seconds: Math.floor((difference / 1000) % 60)
+        });
+      }
+    };
+    
+    calculateTimeLeft();
+    const timer = setInterval(calculateTimeLeft, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  
+  const TimeBlock = ({ value, label }) => (
+    <div className="flex flex-col items-center">
+      <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-2 min-w-[60px]">
+        <span className="text-2xl md:text-3xl font-bold text-white">
+          {String(value).padStart(2, '0')}
+        </span>
+      </div>
+      <span className="text-xs text-white/80 mt-1">{label}</span>
+    </div>
+  );
+  
+  return (
+    <div className="bg-accent rounded-2xl p-4 md:p-6 mb-8 animate-fade-in" data-testid="promo-timer">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-white/20 rounded-full">
+            <Gift className="w-6 h-6 text-white" />
+          </div>
+          <div>
+            <h3 className="text-lg md:text-xl font-bold text-white">
+              Форточка в подарок!
+            </h3>
+            <p className="text-white/90 text-sm">
+              Акция действует до конца недели
+            </p>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-2">
+          <Clock className="w-5 h-5 text-white/80" />
+          <div className="flex gap-2">
+            <TimeBlock value={timeLeft.days} label="дн" />
+            <span className="text-2xl text-white/60 self-start mt-2">:</span>
+            <TimeBlock value={timeLeft.hours} label="час" />
+            <span className="text-2xl text-white/60 self-start mt-2">:</span>
+            <TimeBlock value={timeLeft.minutes} label="мин" />
+            <span className="text-2xl text-white/60 self-start mt-2">:</span>
+            <TimeBlock value={timeLeft.seconds} label="сек" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // Quiz Option Component
 const QuizOption = ({ option, selected, onClick, isMultiple }) => {
   const Icon = option.icon;
