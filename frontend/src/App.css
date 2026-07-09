@@ -1,46 +1,28 @@
-/* Quiz Page Custom Styles */
-
 .App {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Smooth transitions for quiz options */
-.quiz-option {
-    position: relative;
+.App > main {
+    flex: 1;
 }
 
-/* Image styles */
 img {
     max-width: 100%;
     height: auto;
 }
 
-/* Custom scrollbar */
+/* Кастомный скроллбар в фирменных цветах */
 ::-webkit-scrollbar {
     width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: hsl(140, 20%, 96%);
+    background: hsl(200, 16%, 95%);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: hsl(142, 72%, 29%);
+    background: hsl(200, 19%, 28%);
     border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: hsl(142, 72%, 24%);
-}
-
-/* Focus styles */
-*:focus-visible {
-    outline: 2px solid hsl(142, 72%, 29%);
-    outline-offset: 2px;
-}
-
-/* Selection color */
-::selection {
-    background: hsl(142, 72%, 29%);
-    color: white;
 }

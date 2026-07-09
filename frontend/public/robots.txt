@@ -1,0 +1,6 @@
+# Замените stalkarkas.ru на реальный домен сайта
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://stalkarkas.ru/sitemap.xml

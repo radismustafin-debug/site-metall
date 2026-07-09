@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2a33"/>
+      <stop offset="1" stop-color="#2e424e"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8da4b1"/>
+      <stop offset="1" stop-color="#5f7885"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect y="470" width="800" height="130" fill="#152027"/>
+  <!-- зерновой корпус -->
+  <path d="M100 470 V300 L290 210 L480 300 V470 Z" fill="url(#wall)"/>
+  <path d="M100 300 L290 210 L480 300" stroke="#c3d4dd" stroke-width="6" fill="none" opacity="0.8"/>
+  <g stroke="#4a6270" stroke-width="3" opacity="0.5">
+    <path d="M160 328 V470 M225 297 V470 M290 266 V470 M355 297 V470 M420 328 V470"/>
+  </g>
+  <rect x="240" y="350" width="100" height="120" rx="5" fill="#243440"/>
+  <rect x="250" y="360" width="80" height="110" fill="#ffb340"/>
+  <path d="M250 390 H330 M250 420 H330 M250 450 H330" stroke="#d98a00" stroke-width="4"/>
+  <!-- силосы -->
+  <g>
+    <path d="M540 470 V300 L590 260 L640 300 V470 Z" fill="#6c8796"/>
+    <path d="M660 470 V300 L710 260 L760 300 V470 Z" fill="#7e97a5"/>
+    <path d="M540 330 H640 M540 370 H640 M660 330 H760 M660 370 H760" stroke="#3f5561" stroke-width="4"/>
+    <rect x="585" y="255" width="10" height="30" fill="#ff6f00"/>
+    <rect x="705" y="255" width="10" height="30" fill="#ff6f00"/>
+  </g>
+  <!-- колосья -->
+  <g stroke="#ffb340" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M70 545 V500 M70 512 q-14 -6 -16 -20 M70 512 q14 -6 16 -20 M70 528 q-14 -6 -16 -20 M70 528 q14 -6 16 -20"/>
+  </g>
+</svg>

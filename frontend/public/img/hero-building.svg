@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16212a"/>
+      <stop offset="0.7" stop-color="#22323c"/>
+      <stop offset="1" stop-color="#2b3d47"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a262e"/>
+      <stop offset="1" stop-color="#131c22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.62" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#ff6f00" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ff6f00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect y="720" width="1600" height="180" fill="url(#ground)"/>
+  <!-- дальние рамы каркаса (перспектива) -->
+  <g stroke="#4d6472" stroke-width="4" fill="none" opacity="0.55">
+    <path d="M1210 720 V470 L1345 400 L1480 470 V720"/>
+    <path d="M1210 470 H1480"/>
+  </g>
+  <g stroke="#5b7482" stroke-width="5" fill="none" opacity="0.7">
+    <path d="M1020 720 V440 L1180 355 L1340 440 V720"/>
+    <path d="M1020 440 H1340"/>
+  </g>
+  <g stroke="#6c8796" stroke-width="6" fill="none" opacity="0.85">
+    <path d="M790 720 V400 L985 295 L1180 400 V720"/>
+    <path d="M790 400 H1180"/>
+  </g>
+  <!-- ближняя рама -->
+  <g stroke="#a8bfca" stroke-width="9" fill="none">
+    <path d="M500 720 V350 L740 220 L980 350 V720"/>
+    <path d="M500 350 H980"/>
+    <path d="M500 535 H980" stroke-width="5" opacity="0.7"/>
+    <path d="M620 285 L620 720 M860 285 L860 720" stroke-width="5" opacity="0.5"/>
+  </g>
+  <!-- прогоны -->
+  <g stroke="#7e97a5" stroke-width="4" opacity="0.8">
+    <path d="M740 220 L1180 355 M985 295 L1345 400"/>
+    <path d="M500 350 L1020 440 M980 350 L1340 440"/>
+    <path d="M500 720 L1210 720"/>
+  </g>
+  <!-- сварочные точки -->
+  <g fill="#ff9a40">
+    <circle cx="740" cy="220" r="9"/>
+    <circle cx="500" cy="350" r="7"/>
+    <circle cx="980" cy="350" r="7"/>
+  </g>
+  <g fill="#ff6f00" opacity="0.9">
+    <circle cx="985" cy="295" r="5"/>
+    <circle cx="1180" cy="355" r="4"/>
+  </g>
+  <!-- кран слева -->
+  <g stroke="#5b7482" stroke-width="6" fill="none" opacity="0.8">
+    <path d="M235 720 V255 M235 255 H565 M300 255 L235 340 M430 255 L365 340"/>
+    <path d="M150 720 V430 H235" stroke-width="4" opacity="0.6"/>
+  </g>
+  <path d="M505 255 V330" stroke="#ff6f00" stroke-width="4"/>
+  <rect x="483" y="330" width="44" height="30" rx="4" fill="#ff6f00" opacity="0.95"/>
+</svg>

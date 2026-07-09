@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16212a"/>
+      <stop offset="1" stop-color="#243440"/>
+    </linearGradient>
+    <radialGradient id="spark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd9a8"/>
+      <stop offset="0.35" stop-color="#ff9a40"/>
+      <stop offset="1" stop-color="#ff6f00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#hall)"/>
+  <!-- ферма цеха внутри -->
+  <g stroke="#4d6472" stroke-width="6" fill="none" opacity="0.8">
+    <path d="M60 150 H1140 M60 230 H1140"/>
+    <path d="M60 150 L140 230 L220 150 L300 230 L380 150 L460 230 L540 150 L620 230 L700 150 L780 230 L860 150 L940 230 L1020 150 L1100 230"/>
+    <path d="M170 230 V560 M1030 230 V560"/>
+  </g>
+  <!-- кран-балка -->
+  <g stroke="#6c8796" stroke-width="8" fill="none">
+    <path d="M170 300 H1030"/>
+  </g>
+  <path d="M560 300 V380" stroke="#ff6f00" stroke-width="5"/>
+  <rect x="524" y="380" width="72" height="20" rx="4" fill="#ff6f00"/>
+  <!-- балка на сборке -->
+  <rect x="330" y="480" width="540" height="34" rx="4" fill="#46606e"/>
+  <rect x="330" y="480" width="540" height="8" fill="#7e97a5"/>
+  <path d="M370 514 V585 M830 514 V585" stroke="#3d525f" stroke-width="14"/>
+  <!-- сварщик -->
+  <g fill="#2e424e">
+    <circle cx="915" cy="500" r="22"/>
+    <path d="M893 522 h44 v70 h-44 z" rx="8"/>
+  </g>
+  <path d="M893 500 a22 22 0 0 1 44 0 z" fill="#ff6f00"/>
+  <path d="M900 540 L878 520" stroke="#2e424e" stroke-width="12" stroke-linecap="round"/>
+  <!-- искры сварки -->
+  <circle cx="870" cy="512" r="46" fill="url(#spark)"/>
+  <g stroke="#ffb340" stroke-width="3" stroke-linecap="round">
+    <path d="M862 508 l-20 -16 M866 520 l-24 6 M872 498 l-8 -24 M858 516 l-26 -4"/>
+  </g>
+  <!-- пол -->
+  <rect y="585" width="1200" height="115" fill="#101820"/>
+  <path d="M0 585 H1200" stroke="#3d525f" stroke-width="3"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2a33"/>
+      <stop offset="1" stop-color="#2e424e"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8da4b1"/>
+      <stop offset="1" stop-color="#5f7885"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect y="470" width="800" height="130" fill="#152027"/>
+  <!-- арочный ангар -->
+  <path d="M120 470 V330 Q120 170 400 170 Q680 170 680 330 V470 Z" fill="url(#wall)"/>
+  <!-- рёбра арок -->
+  <g stroke="#3f5561" stroke-width="6" fill="none" opacity="0.65">
+    <path d="M190 470 V310 Q190 205 400 205 M610 470 V310 Q610 205 400 205"/>
+    <path d="M275 470 V265 Q275 232 400 232 M525 470 V265 Q525 232 400 232"/>
+    <path d="M400 170 V470" stroke-width="4"/>
+  </g>
+  <!-- ворота -->
+  <rect x="320" y="330" width="160" height="140" rx="6" fill="#243440"/>
+  <rect x="332" y="342" width="136" height="128" fill="#ff6f00"/>
+  <g stroke="#d95f02" stroke-width="4">
+    <path d="M332 374 H468 M332 406 H468 M332 438 H468"/>
+  </g>
+  <!-- блики -->
+  <path d="M120 330 Q120 170 400 170" stroke="#c3d4dd" stroke-width="5" fill="none" opacity="0.7"/>
+  <circle cx="670" cy="120" r="34" fill="#ffb340" opacity="0.35"/>
+</svg>

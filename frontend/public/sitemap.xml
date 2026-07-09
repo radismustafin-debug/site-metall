@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Замените stalkarkas.ru на реальный домен. Даты обновите при изменении страниц. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://stalkarkas.ru/</loc><lastmod>2026-07-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://stalkarkas.ru/angary/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/sklady/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/proizvodstvennye-zdaniya/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/torgovye-tsentry/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/sto/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/selskohozyajstvennye/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/zdaniya-iz-metallokonstrukcij/</loc><lastmod>2026-07-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://stalkarkas.ru/proektirovanie/</loc><lastmod>2026-07-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://stalkarkas.ru/izgotovlenie/</loc><lastmod>2026-07-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://stalkarkas.ru/montazh/</loc><lastmod>2026-07-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://stalkarkas.ru/dostavka/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/raschet-stoimosti/</loc><lastmod>2026-07-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://stalkarkas.ru/garantiya/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/sertifikaty/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/tender/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/o-kompanii/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/kontakty/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/obekty/</loc><lastmod>2026-07-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://stalkarkas.ru/blog/</loc><lastmod>2026-07-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://stalkarkas.ru/blog/skolko-stoit-angar-2026/</loc><lastmod>2026-06-18</lastmod><priority>0.5</priority></url>
+  <url><loc>https://stalkarkas.ru/blog/svarnye-vs-boltovye/</loc><lastmod>2026-05-26</lastmod><priority>0.5</priority></url>
+  <url><loc>https://stalkarkas.ru/blog/kak-sekonomit-na-sklade/</loc><lastmod>2026-04-14</lastmod><priority>0.5</priority></url>
+  <url><loc>https://stalkarkas.ru/blog/kak-vybrat-podryadchika/</loc><lastmod>2026-03-02</lastmod><priority>0.5</priority></url>
+  <url><loc>https://stalkarkas.ru/politika-konfidencialnosti/</loc><lastmod>2026-07-09</lastmod><priority>0.2</priority></url>
+  <url><loc>https://stalkarkas.ru/polzovatelskoe-soglashenie/</loc><lastmod>2026-07-09</lastmod><priority>0.2</priority></url>
+  <url><loc>https://stalkarkas.ru/soglasie/</loc><lastmod>2026-07-09</lastmod><priority>0.2</priority></url>
+</urlset>
