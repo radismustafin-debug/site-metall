@@ -1,12 +1,17 @@
 // Обёртки над Яндекс.Метрикой. Счётчик подключается в public/index.html;
 // пока он не подключён, вызовы безопасно ничего не делают.
 
-export const METRIKA_ID = process.env.REACT_APP_METRIKA_ID;
+// Номер счётчика задаёт сниппет в index.html (window.__METRIKA_ID) — этого
+// достаточно; REACT_APP_METRIKA_ID остаётся как запасной вариант для сборки.
+export function getMetrikaId() {
+  return (typeof window !== "undefined" && window.__METRIKA_ID) || process.env.REACT_APP_METRIKA_ID;
+}
 
 export function reachGoal(goal, params) {
   try {
-    if (typeof window !== "undefined" && typeof window.ym === "function" && METRIKA_ID) {
-      window.ym(Number(METRIKA_ID), "reachGoal", goal, params);
+    const id = getMetrikaId();
+    if (typeof window !== "undefined" && typeof window.ym === "function" && id) {
+      window.ym(Number(id), "reachGoal", goal, params);
     }
   } catch (e) {
     // аналитика не должна ломать сайт

@@ -35,6 +35,7 @@ export function LeadModalProvider({ children }) {
             variant={state.variant || "full"}
             source={state.source || "modal"}
             product={state.product || ""}
+            context={state.context || ""}
             submitLabel={state.submitLabel || "Получить расчёт"}
             microtext={state.microtext || "Расчёт за 2 часа. Без обязательств."}
             onSuccess={() => setState((s) => ({ ...s, open: false }))}

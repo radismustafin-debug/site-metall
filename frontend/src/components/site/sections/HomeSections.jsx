@@ -4,7 +4,7 @@ import { ArrowRight, Check, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getIcon } from "@/lib/icons";
 import { BADGES, BUILDING_TYPES, WORK_STAGES, PRODUCTION, PRICE_TABLE, PARTNERS } from "@/data/company";
-import { SectionHeader } from "@/components/site/sections/Shared";
+import { SectionHeader, PricingTable } from "@/components/site/sections/Shared";
 import { useLeadModal } from "@/components/site/LeadModal";
 import LeadForm from "@/components/site/LeadForm";
 
@@ -155,41 +155,26 @@ export function PriceTable() {
           title="Цены и сроки"
           subtitle="Ориентировочная стоимость типовых зданий «под ключ» в 2026 году. Итоговая цена зависит от снегового района, утепления и комплектации."
         />
-        <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-white">
-          <table className="w-full text-sm min-w-[640px]">
-            <thead>
-              <tr className="bg-primary text-white text-left">
-                <th className="px-4 py-3.5 font-semibold">Тип здания</th>
-                <th className="px-4 py-3.5 font-semibold">Типовой размер</th>
-                <th className="px-4 py-3.5 font-semibold">Цена за м²</th>
-                <th className="px-4 py-3.5 font-semibold">Срок «под ключ»</th>
-                <th className="px-4 py-3.5" />
-              </tr>
-            </thead>
-            <tbody>
-              {PRICE_TABLE.rows.map((row, i) => (
-                <tr key={i} className="border-t border-border hover:bg-muted/60 transition-colors">
-                  <td className="px-4 py-3 font-medium">
-                    <Link to={`/${row.slug}/`} className="hover:text-accent transition-colors">
-                      {row.type}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">{row.example}</td>
-                  <td className="px-4 py-3 font-heading font-bold text-accent whitespace-nowrap">{row.price}</td>
-                  <td className="px-4 py-3">{row.term}</td>
-                  <td className="px-4 py-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => openLead({ source: "price_table", product: row.slug })}
-                      className="text-accent text-sm font-semibold hover:underline whitespace-nowrap"
-                    >
-                      Точный расчёт
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-8">
+          <PricingTable
+            columns={[
+              {
+                key: "type",
+                label: "Тип здания",
+                className: "font-medium",
+                render: (row) => (
+                  <Link to={`/${row.slug}/`} className="hover:text-accent transition-colors">
+                    {row.type}
+                  </Link>
+                ),
+              },
+              { key: "example", label: "Типовой размер", className: "text-muted-foreground" },
+              { key: "price", label: "Цена за м²", className: "font-heading font-bold text-accent whitespace-nowrap" },
+              { key: "term", label: "Срок «под ключ»" },
+            ]}
+            rows={PRICE_TABLE.rows}
+            ctaFor={(row) => ({ source: "price_table", product: row.slug })}
+          />
         </div>
         <p className="mt-4 text-xs text-muted-foreground max-w-3xl">{PRICE_TABLE.note}</p>
         <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-lg border border-accent/40 bg-accent/5 px-5 py-4">

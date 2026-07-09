@@ -50,12 +50,11 @@ export default function Portfolio({
   projects,
   title = "Реализованные объекты",
   subtitle = "Более 500 зданий построено с 2011 года — вот некоторые из недавних.",
-  category = null,
   limit = 6,
   showFilters = true,
   bg = "bg-background",
 }) {
-  const [filter, setFilter] = useState(category || "all");
+  const [filter, setFilter] = useState("all");
   const categories = useMemo(() => {
     const used = [...new Set(projects.map((p) => p.category))];
     return used.map((c) => ({ id: c, name: CATEGORY_NAMES[c] || c }));

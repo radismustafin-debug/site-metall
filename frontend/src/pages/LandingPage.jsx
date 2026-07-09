@@ -1,28 +1,46 @@
 import React from "react";
+import { Navigate } from "react-router-dom";
 import { XCircle, CheckCircle2 } from "lucide-react";
 import Seo from "@/components/site/Seo";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import LeadForm from "@/components/site/LeadForm";
 import { faqLd, breadcrumbLd, productLd } from "@/lib/seo";
+import { LANDINGS } from "@/data/landings";
 import { SHARED } from "@/data/shared";
 import { PROJECTS } from "@/data/projects";
-import { SectionHeader, IconGrid, CtaBanner, FaqBlock, SeoTextBlock } from "@/components/site/sections/Shared";
+import { SectionHeader, IconGrid, CtaBanner, FaqBlock, SeoTextBlock, PricingTable } from "@/components/site/sections/Shared";
 import { Stages, Reviews, FinalCta } from "@/components/site/sections/HomeSections";
 import Portfolio from "@/components/site/sections/Portfolio";
-import { useLeadModal } from "@/components/site/LeadModal";
 
-// Шаблон посадочной страницы под Яндекс.Директ. data — объект из src/data/landings.js
-export default function LandingPage({ slug, data }) {
-  const { openLead } = useLeadModal();
+// Иконка этапа подбирается по смыслу названия — контент этапов задаётся данными
+// и может отличаться по числу и порядку шагов на разных посадочных.
+function iconForStage(title) {
+  const t = title.toLowerCase();
+  if (t.includes("проект")) return "PencilRuler";
+  if (t.includes("изготовлен") || t.includes("производ")) return "Factory";
+  if (t.includes("монтаж")) return "HardHat";
+  if (t.includes("доставк") || t.includes("фундамент")) return "Truck";
+  if (t.includes("сдача") || t.includes("ввод")) return "FileCheck";
+  return "SearchCheck";
+}
+
+const minPrice = (rows) => {
+  const values = rows.map((r) => parseInt(r.price.replace(/\D/g, ""), 10)).filter((n) => !Number.isNaN(n));
+  return values.length ? String(Math.min(...values)) : "";
+};
+
+// Шаблон посадочной страницы под Яндекс.Директ. Контент — src/data/landings.js
+export default function LandingPage({ slug }) {
+  const data = LANDINGS[slug];
+  if (!data) return <Navigate to="/" replace />;
+
   const path = `/${slug}/`;
   const crumbs = [
     { title: "Главная", path: "/" },
     { title: data.menuTitle, path },
   ];
   const relatedProjects = PROJECTS.filter((p) => p.category === slug);
-  const priceFrom = (data.priceRows[0]?.price || "").replace(/[^\d]/g, "");
-
-  const stages = data.stages.map((s, i) => ({ ...s, icon: ["SearchCheck", "PencilRuler", "Factory", "Truck", "HardHat", "FileCheck"][i] }));
+  const stages = data.stages.map((s) => ({ ...s, icon: iconForStage(s.title) }));
 
   return (
     <>
@@ -33,7 +51,7 @@ export default function LandingPage({ slug, data }) {
         jsonLd={[
           breadcrumbLd(crumbs),
           faqLd(data.faq),
-          productLd({ name: data.h1, description: data.seo.description, priceFrom, path }),
+          productLd({ name: data.h1, description: data.seo.description, priceFrom: minPrice(data.priceRows), path }),
         ]}
       />
 
@@ -42,7 +60,7 @@ export default function LandingPage({ slug, data }) {
         <img src="/img/hero-building.svg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
         <div className="hero-overlay absolute inset-0" aria-hidden="true" />
         <div className="container-site relative py-12 md:py-20">
-          <Breadcrumbs items={crumbs.map((c) => ({ ...c, title: c.title })) } />
+          <Breadcrumbs items={crumbs} />
           <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_400px] items-start">
             <div>
               <h1 className="font-heading font-extrabold text-3xl md:text-[42px] leading-tight animate-slide-up">{data.h1}</h1>
@@ -89,7 +107,7 @@ export default function LandingPage({ slug, data }) {
       {/* Преимущества типа здания */}
       <section className="section bg-secondary/60">
         <div className="container-site">
-          <SectionHeader title={`Преимущества решения`} />
+          <SectionHeader title="Преимущества решения" />
           <div className="mt-10">
             <IconGrid items={data.advantages} columns={3} />
           </div>
@@ -100,37 +118,17 @@ export default function LandingPage({ slug, data }) {
       <section className="section bg-background" id="prices">
         <div className="container-site">
           <SectionHeader title="Цены и сроки" />
-          <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-white">
-            <table className="w-full text-sm min-w-[600px]">
-              <thead>
-                <tr className="bg-primary text-white text-left">
-                  <th className="px-4 py-3.5 font-semibold">Размер здания</th>
-                  <th className="px-4 py-3.5 font-semibold">Площадь</th>
-                  <th className="px-4 py-3.5 font-semibold">Цена</th>
-                  <th className="px-4 py-3.5 font-semibold">Срок</th>
-                  <th className="px-4 py-3.5" />
-                </tr>
-              </thead>
-              <tbody>
-                {data.priceRows.map((row, i) => (
-                  <tr key={i} className="border-t border-border hover:bg-muted/60 transition-colors">
-                    <td className="px-4 py-3 font-medium">{row.size}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{row.area}</td>
-                    <td className="px-4 py-3 font-heading font-bold text-accent whitespace-nowrap">{row.price}</td>
-                    <td className="px-4 py-3">{row.term}</td>
-                    <td className="px-4 py-3 text-right">
-                      <button
-                        type="button"
-                        onClick={() => openLead({ source: `landing_price_${slug}`, product: slug })}
-                        className="text-accent text-sm font-semibold hover:underline whitespace-nowrap"
-                      >
-                        Точный расчёт
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-8">
+            <PricingTable
+              columns={[
+                { key: "size", label: "Размер здания", className: "font-medium" },
+                { key: "area", label: "Площадь", className: "text-muted-foreground" },
+                { key: "price", label: "Цена", className: "font-heading font-bold text-accent whitespace-nowrap" },
+                { key: "term", label: "Срок" },
+              ]}
+              rows={data.priceRows}
+              ctaFor={() => ({ source: `landing_price_${slug}`, product: slug })}
+            />
           </div>
           <p className="mt-4 text-xs text-muted-foreground max-w-3xl">{data.priceNote}</p>
           <div className="mt-8">

@@ -3,6 +3,66 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { getIcon } from "@/lib/icons";
 import { useLeadModal } from "@/components/site/LeadModal";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
+
+// Тёмная шапка внутренних страниц: крошки + H1 (+ подзаголовок/доп. контент)
+export function PageHero({ crumbs, title, subtitle, children }) {
+  return (
+    <section className="bg-primary text-white">
+      <div className="container-site py-10 md:py-14">
+        <Breadcrumbs items={crumbs} />
+        <h1 className="mt-6 font-heading font-extrabold text-3xl md:text-[42px] leading-tight max-w-4xl">{title}</h1>
+        {subtitle && <p className="mt-4 text-lg text-white/80 max-w-2xl">{subtitle}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Общая таблица цен (главная и посадочные).
+ * columns: [{ key, label, render?(row), className? }]
+ * ctaFor(row) → { source, product } для кнопки «Точный расчёт».
+ */
+export function PricingTable({ columns, rows, ctaFor }) {
+  const { openLead } = useLeadModal();
+  return (
+    <div className="overflow-x-auto rounded-lg border border-border bg-white">
+      <table className="w-full text-sm min-w-[640px]">
+        <thead>
+          <tr className="bg-primary text-white text-left">
+            {columns.map((c) => (
+              <th key={c.key} className="px-4 py-3.5 font-semibold">
+                {c.label}
+              </th>
+            ))}
+            <th className="px-4 py-3.5" />
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i} className="border-t border-border hover:bg-muted/60 transition-colors">
+              {columns.map((c) => (
+                <td key={c.key} className={`px-4 py-3 ${c.className || ""}`}>
+                  {c.render ? c.render(row) : row[c.key]}
+                </td>
+              ))}
+              <td className="px-4 py-3 text-right">
+                <button
+                  type="button"
+                  onClick={() => openLead(ctaFor(row))}
+                  className="text-accent text-sm font-semibold hover:underline whitespace-nowrap"
+                >
+                  Точный расчёт
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function SectionHeader({ title, subtitle, center = false, dark = false }) {
   return (

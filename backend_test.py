@@ -18,9 +18,9 @@ class LeadsAPITester:
         self.tests_passed = 0
         self.failed_tests = []
 
-    def run_test(self, name, method, endpoint, expected_status, data=None):
+    def run_test(self, name, method, endpoint, expected_status, data=None, headers=None):
         url = f"{self.api_url}/{endpoint}" if endpoint else self.api_url
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", **(headers or {})}
 
         self.tests_run += 1
         print(f"\n🔍 Testing {name}...")
@@ -92,8 +92,19 @@ class LeadsAPITester:
         payload = {"phone": "+7 (900) 000-11-22"}
         return self.run_test("Reject missing name", "POST", "leads", 422, payload)
 
+    def test_get_leads_requires_token(self):
+        return self.run_test("List leads w/o token → 403", "GET", "leads", 403)
+
+    def test_get_leads_bad_limit(self):
+        # Query(ge=1) валидируется до тела обработчика, поэтому 422 не зависит от токена
+        return self.run_test("List leads limit=-1 → 422", "GET", "leads?limit=-1", 422)
+
     def test_get_leads(self):
-        success, leads = self.run_test("List leads", "GET", "leads", 200)
+        token = os.environ.get("ADMIN_TOKEN")
+        if not token:
+            print("\n⚠️  ADMIN_TOKEN не задан — пропускаю позитивный тест списка заявок")
+            return True, []
+        success, leads = self.run_test("List leads", "GET", "leads", 200, headers={"X-Admin-Token": token})
         if success:
             assert isinstance(leads, list), "leads is not a list"
             print(f"   Leads in DB: {len(leads)}")
@@ -105,6 +116,8 @@ class LeadsAPITester:
         self.test_create_lead_minimal()
         self.test_create_lead_bad_phone()
         self.test_create_lead_no_name()
+        self.test_get_leads_requires_token()
+        self.test_get_leads_bad_limit()
         self.test_get_leads()
 
         print(f"\n{'=' * 50}")

@@ -24,8 +24,7 @@ export default function Seo({ title, description, path, jsonLd }) {
     }
     canonical.setAttribute("href", COMPANY.siteUrl + (path || window.location.pathname));
 
-    const objects = jsonLdKey ? JSON.parse(jsonLdKey) : null;
-    const list = Array.isArray(objects) ? objects : objects ? [objects] : [];
+    const list = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     const scripts = list.filter(Boolean).map((obj) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
@@ -34,6 +33,10 @@ export default function Seo({ title, description, path, jsonLd }) {
       return script;
     });
     return () => scripts.forEach((s) => s.remove());
+    // jsonLd намеренно представлен в зависимостях строковым ключом jsonLdKey:
+    // страницы передают инлайн-объекты, и сравнение по значению избегает
+    // повторного монтирования скриптов на каждый рендер.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [title, description, path, jsonLdKey]);
 
   return null;

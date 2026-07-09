@@ -1,15 +1,15 @@
 import React, { useMemo, useState } from "react";
 import { Calculator, Info } from "lucide-react";
 import Seo from "@/components/site/Seo";
-import Breadcrumbs from "@/components/site/Breadcrumbs";
-import LeadForm from "@/components/site/LeadForm";
+import LeadForm, { nativeSelectCls } from "@/components/site/LeadForm";
 import { Slider } from "@/components/ui/slider";
+import { Checkbox } from "@/components/ui/checkbox";
 import { CALC_CONFIG } from "@/data/company";
 import { breadcrumbLd } from "@/lib/seo";
 import { reachGoal } from "@/lib/analytics";
+import { formatNumber as fmt } from "@/lib/format";
+import { PageHero } from "@/components/site/sections/Shared";
 import { FinalCta } from "@/components/site/sections/HomeSections";
-
-const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n));
 
 export default function CalculatorPage() {
   const [typeId, setTypeId] = useState(CALC_CONFIG.types[0].id);
@@ -24,8 +24,9 @@ export default function CalculatorPage() {
     { title: "Расчёт стоимости", path: "/raschet-stoimosti/" },
   ];
 
+  const type = CALC_CONFIG.types.find((t) => t.id === typeId);
+
   const result = useMemo(() => {
-    const type = CALC_CONFIG.types.find((t) => t.id === typeId);
     const area = width * length;
     let pricePerM2 = type.base * (CALC_CONFIG.heightFactor[height] || 1);
     // скидка за масштаб: крупные здания дешевле за м²
@@ -36,7 +37,20 @@ export default function CalculatorPage() {
     }
     const total = pricePerM2 * area;
     return { area, low: total * 0.93, high: total * 1.07 };
-  }, [typeId, width, length, height, options]);
+  }, [type, width, length, height, options]);
+
+  // Параметры расчёта уходят в заявку вместе с контактами — менеджеру не
+  // придётся переспрашивать то, что клиент уже настроил.
+  const leadContext = useMemo(() => {
+    const opts = CALC_CONFIG.options.filter((o) => options.includes(o.id)).map((o) => o.label);
+    return [
+      `Калькулятор: ${type.label}, ${width}×${length}×${height} м (${fmt(result.area)} м²)`,
+      opts.length ? `Опции: ${opts.join(", ")}` : null,
+      `Предварительная оценка: ${fmt(result.low)} – ${fmt(result.high)} ₽`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }, [type, width, length, height, options, result]);
 
   const touch = () => {
     if (!touched) {
@@ -50,9 +64,6 @@ export default function CalculatorPage() {
     setOptions((prev) => (prev.includes(id) ? prev.filter((o) => o !== id) : [...prev, id]));
   };
 
-  const selectCls =
-    "h-12 w-full rounded-md border border-input bg-white px-3 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
-
   return (
     <>
       <Seo
@@ -62,17 +73,11 @@ export default function CalculatorPage() {
         jsonLd={[breadcrumbLd(crumbs)]}
       />
 
-      <section className="bg-primary text-white">
-        <div className="container-site py-10 md:py-14">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="mt-6 font-heading font-extrabold text-3xl md:text-[42px] leading-tight max-w-3xl">
-            Онлайн-расчёт стоимости здания
-          </h1>
-          <p className="mt-4 text-lg text-white/80 max-w-2xl">
-            Задайте параметры — калькулятор покажет ориентировочную вилку цены. Точную смету бесплатно подготовит инженер после замеров.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={crumbs}
+        title="Онлайн-расчёт стоимости здания"
+        subtitle="Задайте параметры — калькулятор покажет ориентировочную вилку цены. Точную смету бесплатно подготовит инженер после замеров."
+      />
 
       <section className="section bg-background">
         <div className="container-site grid gap-8 lg:grid-cols-[1fr_380px] items-start">
@@ -82,7 +87,7 @@ export default function CalculatorPage() {
               <label htmlFor="calc-type" className="block font-semibold mb-2">Тип здания</label>
               <select
                 id="calc-type"
-                className={selectCls}
+                className={nativeSelectCls}
                 value={typeId}
                 onChange={(e) => {
                   touch();
@@ -139,13 +144,11 @@ export default function CalculatorPage() {
               <label className="block font-semibold mb-2">Дополнительно</label>
               <div className="space-y-2">
                 {CALC_CONFIG.options.map((opt) => (
-                  <label key={opt.id} className="flex items-center gap-3 cursor-pointer rounded-md border border-border px-4 py-3 hover:border-primary/50 transition-colors">
-                    <input
-                      type="checkbox"
-                      checked={options.includes(opt.id)}
-                      onChange={() => toggleOption(opt.id)}
-                      className="w-4 h-4 accent-[#ff6f00]"
-                    />
+                  <label
+                    key={opt.id}
+                    className="flex items-center gap-3 cursor-pointer rounded-md border border-border px-4 py-3 hover:border-primary/50 transition-colors"
+                  >
+                    <Checkbox checked={options.includes(opt.id)} onCheckedChange={() => toggleOption(opt.id)} />
                     <span className="text-sm font-medium">{opt.label}</span>
                   </label>
                 ))}
@@ -174,7 +177,13 @@ export default function CalculatorPage() {
               <p className="text-sm text-muted-foreground mt-1 mb-4">
                 Инженер уточнит детали и пришлёт КП с фиксированной ценой за 1 день.
               </p>
-              <LeadForm variant="compact" source="calculator" submitLabel="Получить смету" />
+              <LeadForm
+                variant="compact"
+                source="calculator"
+                product={type.slug}
+                context={leadContext}
+                submitLabel="Получить смету"
+              />
             </div>
           </div>
         </div>

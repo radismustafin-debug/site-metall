@@ -1,11 +1,11 @@
 import React from "react";
 import { Phone, Mail, MapPin, Clock, FileText } from "lucide-react";
 import Seo from "@/components/site/Seo";
-import Breadcrumbs from "@/components/site/Breadcrumbs";
 import LeadForm from "@/components/site/LeadForm";
 import { COMPANY } from "@/data/company";
 import { breadcrumbLd, localBusinessLd } from "@/lib/seo";
 import { reachGoal } from "@/lib/analytics";
+import { PageHero } from "@/components/site/sections/Shared";
 
 export default function ContactsPage() {
   const crumbs = [
@@ -22,12 +22,7 @@ export default function ContactsPage() {
         jsonLd={[breadcrumbLd(crumbs), localBusinessLd()]}
       />
 
-      <section className="bg-primary text-white">
-        <div className="container-site py-10 md:py-14">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="mt-6 font-heading font-extrabold text-3xl md:text-[42px]">Контакты</h1>
-        </div>
-      </section>
+      <PageHero crumbs={crumbs} title="Контакты" />
 
       <section className="section bg-background">
         <div className="container-site grid gap-8 lg:grid-cols-[1fr_380px] items-start">

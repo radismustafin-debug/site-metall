@@ -101,3 +101,57 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+user_problem_statement: "Сайт для компании по изготовлению каркасных зданий из сварных металлоконструкций (лидогенерация под Яндекс.Директ). Предыдущий продукт в этом репозитории (квиз по теплицам) полностью заменён 09.07.2026; прежние отчёты о тестировании квиза неактуальны и удалены."
+
+backend:
+  - task: "POST /api/leads — приём заявок с форм сайта"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Валидация телефона/UTM, email-уведомление через Resend (BackgroundTasks), смоук-тесты в backend_test.py"
+  - task: "GET /api/leads — список заявок под токеном X-Admin-Token"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "403 без ADMIN_TOKEN, limit валидируется Query(ge=1, le=1000), индекс по created_at"
+
+frontend:
+  - task: "Главная + 7 посадочных + сервисные страницы + калькулятор + блог + юртексты"
+    implemented: true
+    working: true
+    file: "frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Проверено Playwright-смоуком: уникальные title/H1, модальная форма, калькулятор, фильтры портфолио, JS-ошибок нет"
+
+metadata:
+  created_by: "main_agent"
+  version: "2.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus: []
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Проект заменён на сайт металлоконструкций. Тестировать по README: yarn build + python backend_test.py."

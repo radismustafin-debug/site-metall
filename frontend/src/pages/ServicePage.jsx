@@ -1,23 +1,27 @@
 import React from "react";
+import { Navigate } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/site/Seo";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { faqLd, breadcrumbLd } from "@/lib/seo";
+import { SERVICES } from "@/data/services";
 import { SectionHeader, IconGrid, CtaBanner, FaqBlock, ContentSections } from "@/components/site/sections/Shared";
 import { TrustBadges, Production, FinalCta } from "@/components/site/sections/HomeSections";
 import { useLeadModal } from "@/components/site/LeadModal";
 
-// Шаблон сервисной страницы. data — объект из src/data/services.js
-export default function ServicePage({ slug, data }) {
+// Шаблон сервисной страницы. Контент — src/data/services.js; секции
+// «бейджи» и «производство» включаются флагами в данных страницы.
+export default function ServicePage({ slug }) {
   const { openLead } = useLeadModal();
+  const data = SERVICES[slug];
+  if (!data) return <Navigate to="/" replace />;
+
   const path = `/${slug}/`;
   const crumbs = [
     { title: "Главная", path: "/" },
     { title: data.menuTitle, path },
   ];
-  const isAbout = slug === "o-kompanii";
-  const showProduction = isAbout || slug === "izgotovlenie";
 
   return (
     <>
@@ -52,7 +56,7 @@ export default function ServicePage({ slug, data }) {
         </div>
       </section>
 
-      {isAbout && <TrustBadges />}
+      {data.showTrustBadges && <TrustBadges />}
 
       <section className="section bg-background">
         <div className="container-site">
@@ -60,7 +64,7 @@ export default function ServicePage({ slug, data }) {
         </div>
       </section>
 
-      {showProduction && <Production />}
+      {data.showProduction && <Production />}
 
       <section className="section bg-secondary/60">
         <div className="container-site">

@@ -2,11 +2,14 @@
 // ВНИМАНИЕ: телефон, email, адрес, ИНН/ОГРН и домен — плейсхолдеры,
 // перед запуском замените их на реальные данные (см. README.md).
 
+const PHONE = "+7 (800) 000-00-00";
+
 export const COMPANY = {
   name: "СтальКаркас",
   legalName: "ООО «СтальКаркас»",
-  phone: "+7 (800) 000-00-00",
-  phoneHref: "tel:+78000000000",
+  phone: PHONE,
+  // href выводится из номера автоматически — правьте только PHONE
+  phoneHref: "tel:+" + PHONE.replace(/\D/g, ""),
   email: "info@stalkarkas.ru",
   address: "620000, г. Екатеринбург, ул. Промышленная, д. 1",
   workHours: "Пн–Пт 8:00–19:00, Сб 9:00–15:00 (мск)",
@@ -150,13 +153,13 @@ export const PARTNERS = [
 // Конфигурация онлайн-калькулятора (/raschet-stoimosti/)
 export const CALC_CONFIG = {
   types: [
-    { id: "angar-cold", label: "Холодный ангар", base: 9500 },
-    { id: "angar-warm", label: "Утеплённый ангар", base: 14500 },
-    { id: "sklad", label: "Склад", base: 13500 },
-    { id: "ceh", label: "Производственный цех", base: 15500 },
-    { id: "torgovoe", label: "Торговое здание", base: 18000 },
-    { id: "sto", label: "СТО / автосервис", base: 14500 },
-    { id: "selhoz", label: "Сельхозобъект", base: 11000 },
+    { id: "angar-cold", label: "Холодный ангар", base: 9500, slug: "angary" },
+    { id: "angar-warm", label: "Утеплённый ангар", base: 14500, slug: "angary" },
+    { id: "sklad", label: "Склад", base: 13500, slug: "sklady" },
+    { id: "ceh", label: "Производственный цех", base: 15500, slug: "proizvodstvennye-zdaniya" },
+    { id: "torgovoe", label: "Торговое здание", base: 18000, slug: "torgovye-tsentry" },
+    { id: "sto", label: "СТО / автосервис", base: 14500, slug: "sto" },
+    { id: "selhoz", label: "Сельхозобъект", base: 11000, slug: "selskohozyajstvennye" },
   ],
   heightFactor: { 4: 0.95, 6: 1.0, 8: 1.08, 10: 1.16, 12: 1.25 },
   options: [
@@ -202,16 +205,19 @@ export const NAV = {
   ],
 };
 
-// Изображения по категориям портфолио
-export const CATEGORY_IMAGES = {
-  angary: "/img/cat-angary.svg",
-  sklady: "/img/cat-sklady.svg",
-  "proizvodstvennye-zdaniya": "/img/cat-proizvodstvennye.svg",
-  "torgovye-tsentry": "/img/cat-torgovye.svg",
-  sto: "/img/cat-sto.svg",
-  selskohozyajstvennye: "/img/cat-selhoz.svg",
-};
+// Юридические страницы — единый источник путей для роутов, футера и форм
+export const LEGAL_PAGES = [
+  { key: "privacy", path: "/politika-konfidencialnosti/", title: "Политика конфиденциальности" },
+  { key: "consent", path: "/soglasie/", title: "Согласие на обработку данных" },
+  { key: "terms", path: "/polzovatelskoe-soglashenie/", title: "Пользовательское соглашение" },
+];
 
+export const LEGAL_PATHS = Object.fromEntries(LEGAL_PAGES.map((p) => [p.key, p.path]));
+
+// Изображения по категориям портфолио — производные от BUILDING_TYPES
+export const CATEGORY_IMAGES = Object.fromEntries(BUILDING_TYPES.map((t) => [t.slug, t.image]));
+
+// Короткие названия категорий для бейджей на карточках
 export const CATEGORY_NAMES = {
   angary: "Ангары",
   sklady: "Склады",

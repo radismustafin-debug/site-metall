@@ -1,10 +1,16 @@
 import React from "react";
+import { Navigate } from "react-router-dom";
 import Seo from "@/components/site/Seo";
-import Breadcrumbs from "@/components/site/Breadcrumbs";
+import { PageHero } from "@/components/site/sections/Shared";
+import { LEGAL } from "@/data/legal";
+import { COMPANY } from "@/data/company";
 import { breadcrumbLd } from "@/lib/seo";
 
-// Юридические страницы: doc = { title, sections: [{ title, paragraphs }] }
-export default function LegalPage({ doc, path }) {
+// Юридические страницы. Документы — src/data/legal.js (privacy | consent | terms)
+export default function LegalPage({ docKey, path }) {
+  const doc = LEGAL[docKey];
+  if (!doc) return <Navigate to="/" replace />;
+
   const crumbs = [
     { title: "Главная", path: "/" },
     { title: doc.title, path },
@@ -13,17 +19,12 @@ export default function LegalPage({ doc, path }) {
   return (
     <>
       <Seo
-        title={`${doc.title} | СтальКаркас`}
-        description={`${doc.title} сайта компании СтальКаркас.`}
+        title={`${doc.title} | ${COMPANY.name}`}
+        description={`${doc.title} сайта компании ${COMPANY.name}.`}
         path={path}
         jsonLd={[breadcrumbLd(crumbs)]}
       />
-      <section className="bg-primary text-white">
-        <div className="container-site py-10 md:py-12">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="mt-5 font-heading font-extrabold text-2xl md:text-4xl max-w-4xl">{doc.title}</h1>
-        </div>
-      </section>
+      <PageHero crumbs={crumbs} title={doc.title} />
       <section className="section bg-background">
         <div className="container-site">
           <div className="max-w-3xl space-y-8">

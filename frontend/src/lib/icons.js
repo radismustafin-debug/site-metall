@@ -2,7 +2,6 @@ import {
   Award,
   BadgeCheck,
   Banknote,
-  Building,
   Building2,
   CalendarClock,
   Car,
@@ -12,10 +11,7 @@ import {
   FileCheck,
   FileText,
   Flame,
-  Hammer,
-  Handshake,
   HardHat,
-  Home,
   Landmark,
   Layers,
   MapPin,
@@ -24,7 +20,6 @@ import {
   Paintbrush,
   PencilRuler,
   Percent,
-  Ruler,
   Scale,
   SearchCheck,
   Settings,
@@ -42,11 +37,11 @@ import {
 } from "lucide-react";
 
 // Реестр иконок для контента, задаваемого данными (data/*.js).
+// Держите в синхроне со строковыми именами, которые встречаются в data/.
 export const ICONS = {
   Award,
   BadgeCheck,
   Banknote,
-  Building,
   Building2,
   CalendarClock,
   Car,
@@ -56,10 +51,7 @@ export const ICONS = {
   FileCheck,
   FileText,
   Flame,
-  Hammer,
-  Handshake,
   HardHat,
-  Home,
   Landmark,
   Layers,
   MapPin,
@@ -68,7 +60,6 @@ export const ICONS = {
   Paintbrush,
   PencilRuler,
   Percent,
-  Ruler,
   Scale,
   SearchCheck,
   Settings,

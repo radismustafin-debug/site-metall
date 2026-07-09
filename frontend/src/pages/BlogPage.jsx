@@ -2,12 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import Seo from "@/components/site/Seo";
-import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { BLOG_POSTS } from "@/data/blog";
 import { breadcrumbLd } from "@/lib/seo";
+import { formatDate } from "@/lib/format";
+import { PageHero } from "@/components/site/sections/Shared";
 import { FinalCta } from "@/components/site/sections/HomeSections";
-
-const formatDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 
 export default function BlogPage() {
   const crumbs = [
@@ -23,15 +22,11 @@ export default function BlogPage() {
         path="/blog/"
         jsonLd={[breadcrumbLd(crumbs)]}
       />
-      <section className="bg-primary text-white">
-        <div className="container-site py-10 md:py-14">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="mt-6 font-heading font-extrabold text-3xl md:text-[42px]">Блог</h1>
-          <p className="mt-4 text-lg text-white/80 max-w-2xl">
-            Разбираем цены, технологии и подводные камни строительства из металлоконструкций.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={crumbs}
+        title="Блог"
+        subtitle="Разбираем цены, технологии и подводные камни строительства из металлоконструкций."
+      />
       <section className="section bg-background">
         <div className="container-site grid gap-6 md:grid-cols-2">
           {BLOG_POSTS.map((post) => (

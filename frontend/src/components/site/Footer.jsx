@@ -2,14 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import Logo from "@/components/site/Logo";
-import { COMPANY, NAV } from "@/data/company";
+import { COMPANY, NAV, LEGAL_PAGES } from "@/data/company";
 import { reachGoal } from "@/lib/analytics";
-
-const LEGAL_LINKS = [
-  { path: "/politika-konfidencialnosti/", title: "Политика конфиденциальности" },
-  { path: "/soglasie/", title: "Согласие на обработку данных" },
-  { path: "/polzovatelskoe-soglashenie/", title: "Пользовательское соглашение" },
-];
 
 export default function Footer() {
   return (
@@ -92,7 +86,7 @@ export default function Footer() {
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/50">
           <p>© {COMPANY.foundedYear}–2026 {COMPANY.legalName}. Все права защищены.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            {LEGAL_LINKS.map((item) => (
+            {LEGAL_PAGES.map((item) => (
               <li key={item.path}>
                 <Link to={item.path} className="hover:text-white transition-colors">
                   {item.title}

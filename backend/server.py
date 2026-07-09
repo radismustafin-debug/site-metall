@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, BackgroundTasks, Header, HTTPException, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -26,6 +26,10 @@ db = client[os.environ['DB_NAME']]
 resend.api_key = os.environ.get('RESEND_API_KEY')
 SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
 RECIPIENT_EMAIL = os.environ.get('RECIPIENT_EMAIL', 'onboarding@resend.dev')
+
+# Токен для чтения заявок (GET /api/leads). Пока не задан — эндпоинт закрыт,
+# чтобы база контактов не была доступна анонимно.
+ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN')
 
 app = FastAPI(title="StalKarkas Leads API")
 api_router = APIRouter(prefix="/api")
@@ -74,17 +78,8 @@ class LeadCreate(BaseModel):
         return {k: str(val)[:200] for k, val in v.items() if k in allowed}
 
 
-class Lead(BaseModel):
+class Lead(LeadCreate):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    name: str
-    phone: str
-    email: Optional[str] = None
-    building_type: Optional[str] = None
-    area: Optional[str] = None
-    comment: Optional[str] = None
-    page: Optional[str] = None
-    form_name: Optional[str] = None
-    utm: Dict[str, str] = Field(default_factory=dict)
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -148,19 +143,26 @@ async def root():
 
 
 @api_router.post("/leads", response_model=Lead)
-async def create_lead(lead_data: LeadCreate):
+async def create_lead(lead_data: LeadCreate, background_tasks: BackgroundTasks):
     """Приём заявки с любой формы сайта."""
     lead = Lead(**lead_data.model_dump())
     await db.leads.insert_one(lead.model_dump())
-    asyncio.create_task(send_lead_email(lead))
+    # BackgroundTasks держит ссылку на задачу — письмо не потеряется, а ответ
+    # клиенту не ждёт отправки email.
+    background_tasks.add_task(send_lead_email, lead)
     logger.info(f"Lead created: {lead.id} from {lead.form_name or 'unknown form'} ({lead.page})")
     return lead
 
 
 @api_router.get("/leads", response_model=List[Lead])
-async def get_leads(limit: int = 200):
-    """Список заявок (для админки/CRM-интеграции)."""
-    leads = await db.leads.find({}, {"_id": 0}).sort("created_at", -1).to_list(min(limit, 1000))
+async def get_leads(
+    limit: int = Query(default=200, ge=1, le=1000),
+    x_admin_token: Optional[str] = Header(default=None),
+):
+    """Список заявок (для админки/CRM-интеграции). Требует заголовок X-Admin-Token."""
+    if not ADMIN_TOKEN or x_admin_token != ADMIN_TOKEN:
+        raise HTTPException(status_code=403, detail="Недоступно: настройте ADMIN_TOKEN и передайте X-Admin-Token")
+    leads = await db.leads.find({}, {"_id": 0}).sort("created_at", -1).to_list(limit)
     return leads
 
 
@@ -173,6 +175,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+async def ensure_indexes():
+    # Индекс под сортировку списка заявок — без него запрос сканирует всю коллекцию
+    await db.leads.create_index([("created_at", -1)])
 
 
 @app.on_event("shutdown")

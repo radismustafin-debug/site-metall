@@ -5,10 +5,9 @@ import Seo from "@/components/site/Seo";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { BLOG_POSTS } from "@/data/blog";
 import { breadcrumbLd, articleLd } from "@/lib/seo";
+import { formatDate } from "@/lib/format";
 import { ContentSections, CtaBanner } from "@/components/site/sections/Shared";
 import { FinalCta } from "@/components/site/sections/HomeSections";
-
-const formatDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 
 export default function BlogPostPage() {
   const { slug } = useParams();
