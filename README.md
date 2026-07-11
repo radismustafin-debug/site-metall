@@ -68,6 +68,25 @@ MONGO_URL=mongodb://localhost:27017 DB_NAME=stalkarkas uvicorn server:app --relo
    Битрикс24/amoCRM и JivoSite в `public/index.html`; заявки уже содержат
    UTM-метки, страницу и имя формы (`POST /api/leads`).
 
+## Деплой на Vercel
+
+Репозиторий уже содержит `vercel.json` — деплой работает без ручной настройки:
+
+1. [vercel.com/new](https://vercel.com/new) → **Import** этого репозитория.
+2. Ничего не меняйте в настройках (Root Directory оставьте корнем) → **Deploy**.
+   Конфигурация в корневом `vercel.json` сама соберёт `frontend/` и отдаст
+   сборку с правильными SPA-маршрутами (все адреса вида `/angary/` работают
+   при прямом заходе).
+3. Альтернатива: если укажете **Root Directory = `frontend`**, тоже сработает —
+   на этот случай есть `frontend/vercel.json`.
+
+**Формы заявок.** На Vercel хостится только фронтенд. Пока бэкенд не развёрнут,
+отправка формы честно покажет ошибку «Не удалось отправить заявку». Чтобы формы
+работали: разверните `backend/` на любом хостинге с Python и MongoDB (Railway,
+Render, VPS), затем в Vercel → Project → Settings → Environment Variables
+добавьте `REACT_APP_BACKEND_URL = https://адрес-вашего-бэкенда` и пересоберите
+деплой (Redeploy).
+
 ## Аналитика и конверсия
 
 - Все формы шлют `POST /api/leads` с UTM-метками первого захода (sessionStorage).
